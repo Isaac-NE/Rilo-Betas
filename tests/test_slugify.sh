@@ -23,6 +23,7 @@ assert_eq() {
 
 assert_eq "lowercases and hyphenates words" "hello-world" "$(slugify 'Hello World')"
 assert_eq "collapses runs of separators" "foo-bar" "$(slugify 'Foo   ---  Bar')"
+assert_eq "trims leading and trailing hyphens" "special-chars" "$(slugify '  Special!!! Chars  ')"
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [[ "$fail" -eq 0 ]]
